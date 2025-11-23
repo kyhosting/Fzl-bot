@@ -156,7 +156,7 @@ export default function (bot, db, redeemDB, saveDB, saveRedeemDB) {
               db.users[userId].role = "trial";
             }
           }
-          saveDB();
+          bot.saveDB();
 
           await bot.deleteMessage(chatId, messageId).catch(() => {});
           await bot.showDashboard(userId, chatId);
@@ -182,7 +182,7 @@ export default function (bot, db, redeemDB, saveDB, saveRedeemDB) {
           status: "active",
           total_operation: 0
         };
-        saveDB();
+        bot.saveDB();
       }
 
       const userData = db.users[userId];

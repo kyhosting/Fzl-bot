@@ -53,7 +53,7 @@ export default function (bot, db, redeemDB, saveDB, saveRedeemDB) {
         status: "inactive",
         total_operation: 0
       };
-      saveDB();
+      bot.saveDB();
     }
 
     const role = bot.getRole(userId);

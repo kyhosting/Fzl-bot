@@ -154,7 +154,7 @@ export default function (bot, db, redeemDB, saveDB, saveRedeemDB) {
 
       redeemData.used_by = userId;
       redeemData.used_date = new Date().toLocaleDateString('id-ID');
-      bot.saveRedeemDB();
+      bot.bot.saveRedeemDB();
 
       if (!db.users[userId]) {
         db.users[userId] = {
@@ -172,7 +172,7 @@ export default function (bot, db, redeemDB, saveDB, saveRedeemDB) {
         db.users[userId].vip_expired = vipExpired;
         db.users[userId].status = "active";
       }
-      saveDB();
+      bot.saveDB();
 
       const daysLeft = Math.ceil((vipExpired - Date.now()) / (1000 * 60 * 60 * 24));
 

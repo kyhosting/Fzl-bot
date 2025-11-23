@@ -519,7 +519,7 @@ export default function (bot, db, redeemDB, saveDB, saveRedeemDB) {
         created_at: Date.now(),
         used_by: null
       };
-      if (bot.saveRedeemDB) bot.saveRedeemDB();
+      if (bot.saveRedeemDB) bot.bot.saveRedeemDB();
 
       delete sessions[userId];
 
@@ -618,7 +618,7 @@ export default function (bot, db, redeemDB, saveDB, saveRedeemDB) {
         created_at: Date.now(),
         used_by: null
       };
-      if (bot.saveRedeemDB) bot.saveRedeemDB();
+      if (bot.saveRedeemDB) bot.bot.saveRedeemDB();
 
       delete sessions[userId];
 
@@ -659,7 +659,7 @@ export default function (bot, db, redeemDB, saveDB, saveRedeemDB) {
       }
 
       delete bot.redeemDB[code];
-      if (bot.saveRedeemDB) bot.saveRedeemDB();
+      if (bot.saveRedeemDB) bot.bot.saveRedeemDB();
 
       delete sessions[userId];
 
@@ -798,7 +798,7 @@ ${text}
         db.users[targetUserId].vip_expired = Date.now() + duration * 24 * 60 * 60 * 1000;
         db.users[targetUserId].status = "active";
       }
-      saveDB();
+      bot.saveDB();
 
       delete sessions[userId];
 
